@@ -26,9 +26,11 @@ object DelphiApiClient {
         val out = mutableListOf<CompetitionMarket>()
         for (i in 0 until arr.length()) {
             val obj = arr.getJSONObject(i)
-            val status = obj.optString("status", "open")
-            if (status != "open") continue
-            val id = obj.optString("marketAddress", obj.optString("marketId", obj.optString("id", "")))
+            val status = obj.optString("status", "open").lowercase()
+            if (status == "closed" || status == "settled" || status == "expired") continue
+            val id = listOf("marketAddress", "contractAddress", "address", "marketId", "id")
+                .map { obj.optString(it, "") }
+                .firstOrNull { it.isNotBlank() } ?: ""
             if (id.isBlank()) continue
             out.add(
                 CompetitionMarket(
