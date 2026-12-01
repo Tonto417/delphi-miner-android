@@ -16,7 +16,13 @@ object DelphiApiClient {
 
     fun fetchOpenMarkets(): List<CompetitionMarket> {
         val raw = httpGet(MARKETS_FEED, emptyMap()) ?: return emptyList()
-        val arr = JSONArray(raw)
+        val trimmed = raw.trim()
+        val arr = if (trimmed.startsWith("[")) {
+            JSONArray(trimmed)
+        } else {
+            val root = JSONObject(trimmed)
+            root.optJSONArray("markets") ?: root.optJSONArray("data") ?: root.optJSONArray("items") ?: JSONArray()
+        }
         val out = mutableListOf<CompetitionMarket>()
         for (i in 0 until arr.length()) {
             val obj = arr.getJSONObject(i)

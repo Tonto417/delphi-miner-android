@@ -44,7 +44,7 @@ fun DelphiMinerApp() {
     val context = LocalContext.current
     val uiState by MinerStore.uiState.collectAsState()
     var tabIndex by remember { mutableIntStateOf(0) }
-    val tabs = listOf("Dashboard", "Markets", "Logs", "Settings")
+    val tabs = listOf("Home", "Markets", "Logs", "Settings")
 
     Column(modifier = Modifier.fillMaxSize().padding(14.dp)) {
         Text("Delphi Agent Arena Miner", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
